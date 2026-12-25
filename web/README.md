@@ -4,7 +4,7 @@
 
 ## 打开别的录制
 
-- 临时看一份：点“打开文件”，或把文件拖进窗口。支持 `.signals.json`（格式见根目录 README）和录制器写出的原始 `.jsonl`（即 `Examples` 里的文件）。
+- 临时看一份：点“打开文件”，或把文件拖进窗口。支持 `.signals.json`（格式见 [docs/format.md](../docs/format.md)）和[录制器](https://github.com/LOST-DLL/ACMRecorder)写出的原始 `.jsonl`（即 `Examples` 里的文件）。
 - 固定放进下拉框：把文件放到 `Examples` 或 `web/samples`，在项目根目录运行 `node tools/embed.mjs`。
 
 ## Code Runner 的路径、C++ 版本、输入和输出

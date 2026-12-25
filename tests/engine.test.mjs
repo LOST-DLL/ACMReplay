@@ -34,7 +34,7 @@ test('示例回放到结尾，与录制器写下的结束标记一致', () => {
   }
 })
 
-test('README 第 7 节的验收值', () => {
+test('格式规范第 7 节的验收值', () => {
   const raw = read(dec23), data = JSON.parse(raw), { actions, signals, finalText } = parse(raw), timeline = merge({ actions, signals })
   assert.equal(Buffer.byteLength(raw), 11403)
   assert.equal(data.ops.length, 135)
@@ -47,7 +47,7 @@ test('README 第 7 节的验收值', () => {
   assert.equal(sha256(finalText), 'fdfe3aa289a8d926f86cb91f4bfcab1dc2755ae8dba0fbc43b4eef20a4523b4f')
 })
 
-test('README 第 5 节的合并示例，时间倒退时只推迟播放时刻', () => {
+test('格式规范第 5 节的合并示例，时间倒退时只推迟播放时刻', () => {
   const file = (...events) => JSON.stringify({
     v: 1, lang: 'cpp', eol: 'LF', text: '',
     ops: [['run', 100, 'abc', [0, 100, 200]], ['edit', 400, 0, 3, 'abcd', 4, 4]],

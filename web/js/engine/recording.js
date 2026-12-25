@@ -2,7 +2,7 @@
 // 纯数据处理，不依赖界面。移植到 Unity 时对应一个 C# 静态类。
 //
 // 支持两种文件：
-//   .signals.json / .compact.json   根目录 README 描述的演出格式
+//   .signals.json / .compact.json   docs/format.md 描述的演出格式
 //   .jsonl                          录制器写出的原始 v2 日志，即 Examples 里的文件
 ;(ACM => {
   const LIMITS = { events: 10000, text: 65536, time: 86400000, inserted: 524288 }
@@ -33,7 +33,7 @@
     return rec
   }
 
-  // ---- 演出格式 .signals.json（README 第 1~4 节）------------------------------
+  // ---- 演出格式 .signals.json（docs/format.md 第 1~4 节）---------------------
 
   function fromSignals(data) {
     need(data?.v === 1 && typeof data.text === 'string' && Array.isArray(data.ops), '需要 v 为 1 的演出数据')
@@ -47,7 +47,7 @@
     }
   }
 
-  // run 展开成逐字插入，其余操作原样搬过来（README 3.1）
+  // run 展开成逐字插入，其余操作原样搬过来（格式规范 3.1）
   function expandOps(ops, anchor, caret) {
     const actions = []
     ops.forEach((op, i) => {
@@ -71,7 +71,7 @@
     return actions
   }
 
-  // 把字典下标换成候选文字（README 第 4 节）
+  // 把字典下标换成候选文字（格式规范第 4 节）
   function expandSignals({ labels, lists, events }) {
     const label = id => { need(typeof labels[id] === 'string', `signals.labels 没有第 ${id} 项`); return labels[id] }
     return events.map(([at, n, kind, a, b], i) => {
@@ -210,7 +210,7 @@
 
   // ---- 校验与合并 --------------------------------------------------------------
 
-  // README 第 6 节的限制。顺便算出最终文本，供测试比对。
+  // 格式规范第 6 节的限制。顺便算出最终文本，供测试比对。
   function verify(rec) {
     need(rec.actions.length <= LIMITS.events, `编辑事件超过 ${LIMITS.events} 个，请分段`)
     let { text } = rec.initial, clock = 0, inserted = 0
@@ -231,7 +231,7 @@
     rec.finalText = text
   }
 
-  // README 第 5 节：附加事件只按 n 归位，不按时间排序。时间倒退时只推迟播放时刻，eventAt 保留原值。
+  // 格式规范第 5 节：附加事件只按 n 归位，不按时间排序。时间倒退时只推迟播放时刻，eventAt 保留原值。
   function merge({ actions, signals }) {
     const timeline = []
     let s = 0, clock = 0
