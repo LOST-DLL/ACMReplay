@@ -1,0 +1,69 @@
+/* 图标字体。Codicons 是 VS Code 的界面图标，Seti 是它的文件图标，授权说明见 assets/NOTICE.txt。 */
+@font-face { font-family: codicon; src: url(../assets/codicon.ttf) format("truetype"); font-display: block; }
+@font-face { font-family: seti; src: url(../assets/seti.woff) format("woff"); font-display: block; }
+
+.codicon {
+  display: inline-block; flex: none;
+  font: normal 16px/1 codicon; text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+.seti {
+  display: inline-block; flex: none; width: 16px; margin-right: 6px;
+  font: normal 19.5px/22px seti;
+  -webkit-font-smoothing: antialiased;
+}
+
+.codicon-files::before { content: "\eaf0"; }
+.codicon-search::before { content: "\ea6d"; }
+.codicon-source-control::before { content: "\ea68"; }
+.codicon-debug-alt::before { content: "\eb91"; }
+.codicon-extensions::before { content: "\eae6"; }
+.codicon-account::before { content: "\eb99"; }
+.codicon-settings-gear::before { content: "\eb51"; }
+.codicon-close::before { content: "\ea76"; }
+.codicon-circle-filled::before { content: "\ea71"; }
+.codicon-chevron-right::before { content: "\eab6"; }
+.codicon-chevron-down::before { content: "\eab4"; }
+.codicon-ellipsis::before { content: "\ea7c"; }
+.codicon-split-horizontal::before { content: "\eb56"; }
+.codicon-play::before { content: "\eb2c"; }
+.codicon-bell::before { content: "\eaa2"; }
+.codicon-remote::before { content: "\eb3a"; }
+.codicon-error::before { content: "\ea87"; }
+.codicon-warning::before { content: "\ea6c"; }
+.codicon-symbol-keyword::before { content: "\eb62"; }
+.codicon-symbol-function::before { content: "\ea8c"; }
+.codicon-symbol-class::before { content: "\eb5b"; }
+.codicon-symbol-variable::before { content: "\ea88"; }
+.codicon-symbol-file::before { content: "\eb60"; }
+.codicon-symbol-folder::before { content: "\ea83"; }
+.codicon-symbol-constant::before { content: "\eb5d"; }
+.codicon-symbol-snippet::before { content: "\eb66"; }
+.codicon-symbol-field::before { content: "\eb5f"; }
+.codicon-chrome-minimize::before { content: "\eaba"; }
+.codicon-chrome-maximize::before { content: "\eab9"; }
+.codicon-chrome-close::before { content: "\eab8"; }
+.codicon-layout-sidebar-left::before { content: "\ebf3"; }
+.codicon-layout-panel-off::before { content: "\ec01"; }
+.codicon-layout-panel::before { content: "\ebf2"; }
+.codicon-layout-sidebar-right-off::before { content: "\ec00"; }
+.codicon-arrow-left::before { content: "\ea9b"; }
+.codicon-arrow-right::before { content: "\ea9c"; }
+.codicon-loading::before { content: "\eb19"; }
+.codicon-trash::before { content: "\ea81"; }
+.codicon-code::before { content: "\eac4"; }
+.codicon-add::before { content: "\ea60"; }
+.codicon-terminal-bash::before { content: "\ebca"; }
+.codicon-screen-full::before { content: "\eb4c"; }
+.codicon-circle-outline::before { content: "\eabc"; }
+.codicon-error-small::before { content: "\ebfb"; }
+
+.seti-cpp::before { content: "\E01A"; color: #519aba; }
+.seti-c::before { content: "\E00C"; color: #519aba; }
+.seti-header::before { content: "\E00C"; color: #a074c4; }
+.seti-java::before { content: "\E050"; color: #cc3e44; }
+.seti-python::before { content: "\E07B"; color: #519aba; }
+.seti-rust::before { content: "\E082"; color: #6d8086; }
+.seti-go::before { content: "\E03A"; color: #519aba; }
+.seti-javascript::before { content: "\E051"; color: #cbcb41; }
+.seti-default::before { content: "\E023"; color: #d4d7d6; }

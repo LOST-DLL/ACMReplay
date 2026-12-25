@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VS Code 编码回放</title>
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/workbench.css">
+  <link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+
+<main class="stage" id="stage">
+  <!-- VS Code 画面。固定的外框写在这里，会变的部分带 data-part，由 js/workbench.js 填写。 -->
+  <div class="workbench" id="workbench" lang="en" role="img" aria-label="VS Code 编码画面">
+
+    <header class="titlebar">
+      <div class="title-left">
+        <i class="codicon codicon-code app-icon"></i>
+        <span class="menu">File</span><span class="menu">Edit</span><span class="menu">Selection</span><span class="menu">View</span><span class="menu">Go</span><span class="menu">Run</span><span class="menu">Terminal</span><span class="menu">Help</span><span class="menu" data-part="moreMenus"><i class="codicon codicon-ellipsis"></i></span>
+      </div>
+      <div class="title-center">
+        <i class="codicon codicon-arrow-left dim"></i>
+        <i class="codicon codicon-arrow-right dim"></i>
+        <div class="command-center"><i class="codicon codicon-search"></i><span data-part="workspace"></span></div>
+      </div>
+      <div class="title-right">
+        <i class="codicon codicon-layout-sidebar-left"></i>
+        <i class="codicon" data-part="panelToggle"></i>
+        <i class="codicon codicon-layout-sidebar-right-off"></i>
+        <span class="window-buttons"><i class="codicon codicon-chrome-minimize"></i><i class="codicon codicon-chrome-maximize"></i><i class="codicon codicon-chrome-close"></i></span>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="side-card">
+        <nav class="activitybar">
+          <span class="activity" data-activity="explorer"><i class="codicon codicon-files"></i><b class="badge" data-part="unsaved">1</b></span>
+          <span class="activity"><i class="codicon codicon-search"></i></span>
+          <span class="activity"><i class="codicon codicon-source-control"></i></span>
+          <span class="activity"><i class="codicon codicon-debug-alt"></i></span>
+          <span class="activity"><i class="codicon codicon-extensions"></i></span>
+          <span class="activity" data-activity="judge"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></svg></span>
+          <span class="activity-gap"></span>
+          <span class="activity"><i class="codicon codicon-account"></i></span>
+          <span class="activity"><i class="codicon codicon-settings-gear"></i></span>
+        </nav>
+
+        <aside class="sidebar">
+          <div class="side-view" data-part="explorer">
+            <div class="side-title"><span>Explorer</span><i class="codicon codicon-ellipsis"></i></div>
+            <div class="pane-header"><i class="codicon codicon-chevron-down"></i><b data-part="folder"></b></div>
+            <div class="tree" data-part="tree"></div>
+            <div class="pane-header closed"><i class="codicon codicon-chevron-right"></i><b>Outline</b></div>
+            <div class="pane-header closed"><i class="codicon codicon-chevron-right"></i><b>Timeline</b></div>
+          </div>
+          <div class="side-view" data-part="judge" hidden>
+            <div class="side-title"><span>CPH Judge: Results</span><i class="codicon codicon-ellipsis"></i></div>
+            <div class="judge" data-part="judgeBody"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="center">
+        <section class="editor-card">
+          <div class="tabs">
+            <div class="tab"><i class="seti" data-part="tabIcon"></i><span data-part="tabName"></span><i class="codicon tab-close" data-part="tabClose"></i></div>
+            <div class="tab-actions"><i class="codicon codicon-play"></i><i class="codicon codicon-chevron-down narrow"></i><i class="codicon codicon-split-horizontal"></i><i class="codicon codicon-ellipsis"></i></div>
+          </div>
+          <div class="breadcrumbs" data-part="breadcrumbs"></div>
+          <div class="editor">
+            <div class="viewport" data-part="viewport">
+              <div class="gutter"><div data-part="numbers"></div></div>
+              <div class="content" data-part="content">
+                <div class="current-line" data-part="currentLine"></div>
+                <div class="sheet" data-part="sheet">
+                  <div data-part="marks"></div>
+                  <div class="lines" data-part="lines"></div>
+                  <div class="caret" data-part="caret"></div>
+                </div>
+                <span class="probe" data-part="probe"></span>
+              </div>
+            </div>
+            <canvas class="minimap" data-part="minimap"></canvas>
+            <div class="ruler"><i data-part="rulerCaret"></i></div>
+          </div>
+        </section>
+
+        <section class="panel" data-part="panel" hidden>
+          <div class="panel-title">
+            <span>Problems</span><span>Output</span><span>Debug Console</span><span class="on">Terminal</span><span>Ports</span>
+            <div class="panel-actions"><span class="terminal-tab"><i class="codicon codicon-terminal-bash"></i>Code</span><i class="codicon codicon-add"></i><i class="codicon codicon-chevron-down narrow"></i><i class="codicon codicon-split-horizontal"></i><i class="codicon codicon-trash"></i><i class="codicon codicon-ellipsis"></i><i class="codicon codicon-screen-full"></i><i class="codicon codicon-close"></i></div>
+          </div>
+          <div class="terminal" data-part="terminal">
+            <div class="screen" data-part="screen">
+              <div data-part="terminalMarks"></div>
+              <i class="terminal-cursor" data-part="terminalCursor"></i>
+              <div class="terminal-rows" data-part="terminalRows"></div>
+              <div class="terminal-ruler" data-part="terminalRuler"></div>
+              <div class="terminal-rows sticky" data-part="sticky" hidden></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="statusbar">
+      <span class="status remote"><i class="codicon codicon-remote"></i></span>
+      <span class="status"><i class="codicon codicon-error"></i>0<i class="codicon codicon-warning"></i>0</span>
+      <span class="status"><i class="codicon codicon-play"></i>Run Testcases</span>
+      <span class="status-gap"></span>
+      <span class="status" data-part="position"></span>
+      <span class="status">Spaces: 4</span>
+      <span class="status">UTF-8</span>
+      <span class="status" data-part="eol"></span>
+      <span class="status"><b>{}</b><span data-part="language"></span></span>
+      <span class="status">Linux</span>
+      <span class="status"><i class="codicon codicon-bell"></i></span>
+    </footer>
+
+    <div class="suggest" data-part="suggest" hidden></div>
+  </div>
+
+  <p class="drop-hint" aria-hidden="true">松开鼠标，打开这份录制</p>
+</main>
+
+<!-- 播放控制 -->
+<section class="deck" id="deck" aria-label="播放控制">
+  <div class="track" id="track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0">
+    <canvas class="wave"></canvas>
+    <canvas class="wave played"></canvas>
+    <div class="ghost" hidden></div>
+    <div class="playhead"></div>
+    <div class="tip" hidden></div>
+  </div>
+
+  <div class="controls">
+    <div class="transport">
+      <button type="button" id="restart" title="回到开头（Home）" aria-label="回到开头"><svg viewBox="0 0 20 20"><path d="M4 4h2.4v12H4zM16.5 4v12L7.6 10z"/></svg></button>
+      <button type="button" id="previous" title="上一个事件（←）" aria-label="上一个事件"><svg viewBox="0 0 20 20"><path d="M12.8 4.6 7.4 10l5.4 5.4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+      <button type="button" id="play" class="play" title="播放或暂停（空格）" aria-label="播放"><svg viewBox="0 0 20 20"><path class="shape-play" d="M5.5 3.2v13.6L17 10z"/><path class="shape-pause" d="M4.8 3.5h3.8v13H4.8zM11.4 3.5h3.8v13h-3.8z"/></svg></button>
+      <button type="button" id="next" title="下一个事件（→）" aria-label="下一个事件"><svg viewBox="0 0 20 20"><path d="M7.2 4.6 12.6 10l-5.4 5.4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    </div>
+
+    <div class="clock">
+      <span class="now" id="now">0:00.0</span><span class="total" id="total"></span>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div class="group">
+      <div class="speeds" id="speeds" role="group" aria-label="播放速度">
+        <button type="button" data-speed="0.5">0.5×</button><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="2">2×</button><button type="button" data-speed="4">4×</button>
+      </div>
+      <label class="check" title="两次按键相隔很久时，中间的空档快速带过"><input type="checkbox" id="skip"><span>跳过停顿</span></label>
+    </div>
+
+    <div class="group files">
+      <label class="field"><span>录制</span><select id="recording"></select></label>
+      <span class="partial" id="partial" hidden>不完整</span>
+      <button type="button" class="plain" id="open">打开文件</button>
+      <input type="file" id="file" accept=".json,.jsonl" hidden>
+    </div>
+
+    <div class="group">
+      <label class="field"><span>外观</span><select id="look"></select></label>
+      <label class="field"><span>缩放</span><select id="zoom"><option value="0">自动</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+      <button type="button" class="plain" popovertarget="staging">演出设置</button>
+      <button type="button" class="plain" id="immersive" title="只看画面，按 F 或 Esc 返回（F）">沉浸</button>
+    </div>
+  </div>
+
+  <p class="problem" id="problem" role="alert" hidden></p>
+</section>
+
+<div class="staging" id="staging" popover>
+  <label class="check"><input type="checkbox" id="smooth"><span>平滑光标</span></label>
+  <p class="note">VS Code 默认关闭。打开后，光标移动时有 80 毫秒的过渡。</p>
+
+  <fieldset id="result">
+    <legend>运行结果</legend>
+    <label class="check"><input type="radio" name="result" value="pass" checked><span>全部通过</span></label>
+    <label class="check"><input type="radio" name="result" value="wrong"><span>答案错误</span></label>
+    <label class="check"><input type="radio" name="result" value="compile-error"><span>编译错误</span></label>
+  </fieldset>
+  <p class="note">录制只记下执行了哪个命令，没有记下结果，所以结果在这里选。</p>
+
+  <fieldset>
+    <legend>Code Runner</legend>
+    <label class="field"><span>文件路径</span><input type="text" id="path" spellcheck="false" autocomplete="off" aria-describedby="pathHint"></label>
+    <p class="note" id="pathHint" hidden>要写 Linux 路径，以 / 或 ~/ 开头。</p>
+    <label class="field"><span>C++ 版本</span><select id="std"><option value="c++11">C++11</option><option value="c++14">C++14</option><option value="c++17">C++17</option><option value="c++20">C++20</option><option value="c++23">C++23</option></select></label>
+    <label class="field"><span>程序输入</span><textarea id="input" rows="2" spellcheck="false"></textarea></label>
+    <label class="field"><span>程序输出</span><textarea id="output" rows="3" spellcheck="false"></textarea></label>
+  </fieldset>
+  <p class="note">录制里没有程序的输入和输出，在这里填写，终端会照着演。</p>
+
+  <fieldset id="commands">
+    <legend>在当前时刻插入命令</legend>
+    <button type="button" class="plain" data-command="cph.runTestCases">CPH 运行测试点</button>
+    <button type="button" class="plain" data-command="cph.judgeView.focus">打开 CPH 面板</button>
+    <button type="button" class="plain" data-command="code-runner.run">Code Runner 运行</button>
+  </fieldset>
+  <button type="button" class="plain" id="clearCommands" hidden>移除插入的命令</button>
+</div>
+
+<script src="js/engine/recording.js"></script>
+<script src="js/engine/playback.js"></script>
+<script src="js/engine/highlight.js"></script>
+<script src="js/engine/editor-model.js"></script>
+<script src="js/engine/staging.js"></script>
+<script src="js/engine/terminal.js"></script>
+<script src="js/looks.js"></script>
+<script src="js/workbench.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/recordings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

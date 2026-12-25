@@ -1,0 +1,109 @@
+/* 页面与播放控制。
+   四周用中性灰，和调色台的环境一样，不影响对画面颜色的判断。琥珀色只用在播放位置和键盘焦点上。 */
+
+:root {
+  --surround: #6B6E70;
+  --deck: #4A4D4F;
+  --lane: #35383A;
+  --key: #626668;
+  --key-hover: #73777A;
+  --ink: #F4F5F5;
+  --ink-soft: #CDD1D3;
+  --mark: #FFB224;
+  --digits: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; overflow: hidden; background: var(--surround); color: var(--ink); font: 13px/1.5 "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif; }
+
+.stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.workbench { flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35), 0 10px 32px rgba(0, 0, 0, .28); }
+.drop-hint { position: absolute; inset: 16px; margin: 0; display: none; align-items: center; justify-content: center; background: rgba(53, 56, 58, .88); outline: 2px dashed var(--mark); outline-offset: -10px; font-size: 20px; }
+.dropping .drop-hint { display: flex; }
+
+.deck { flex: none; padding: 10px 16px 12px; background: var(--deck); }
+
+/* ---- 时间轴 ---- */
+
+.track { position: relative; height: 84px; background: var(--lane); border-radius: 3px; cursor: pointer; touch-action: none; }
+.wave { position: absolute; left: 0; top: 0; width: 100%; height: 84px; border-radius: 3px; }
+.playhead { position: absolute; top: -5px; bottom: 0; width: 2px; margin-left: -1px; background: var(--mark); pointer-events: none; }
+.playhead::before { content: ""; position: absolute; left: -4px; top: 0; border: 5px solid transparent; border-top: 7px solid var(--mark); border-bottom: 0; }
+.ghost { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink-soft); opacity: .6; pointer-events: none; }
+.tip { position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 3px 9px; border-radius: 3px; background: #1F2122; white-space: nowrap; pointer-events: none; z-index: 2; }
+
+/* ---- 控制 ---- */
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 10px; }
+.group { display: flex; align-items: center; gap: 12px; }
+.files { margin-left: auto; }
+
+button, select { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+
+.transport { display: flex; align-items: center; gap: 4px; }
+.transport button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: none; }
+.transport button:hover { background: var(--key); }
+.transport svg { width: 20px; height: 20px; fill: currentColor; }
+.transport .play { width: 42px; height: 42px; background: var(--ink); color: var(--lane); }
+.transport .play:hover { background: #FFF; }
+.shape-pause, .playing .shape-play { display: none; }
+.playing .shape-pause { display: inline; }
+
+.clock { display: flex; align-items: baseline; font-family: var(--digits); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.now { min-width: 3.4em; font-size: 24px; line-height: 1; }
+.total { color: var(--ink-soft); font-size: 14px; }
+.count { min-width: 9.5em; margin-left: 16px; color: var(--ink-soft); }
+
+.speeds { display: flex; border-radius: 4px; background: var(--lane); }
+.speeds button { min-width: 42px; height: 28px; padding: 0 8px; border-radius: 4px; background: none; font-family: var(--digits); }
+.speeds button:hover { background: var(--key); }
+.speeds [aria-pressed="true"] { background: var(--ink); color: var(--lane); }
+
+.check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+.check input { width: 15px; height: 15px; margin: 0; accent-color: var(--ink); }
+
+.field { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.field span { color: var(--ink-soft); }
+.field select { max-width: 220px; height: 28px; padding: 0 6px; border: 0; border-radius: 4px; background: var(--lane); }
+.plain { height: 28px; padding: 0 12px; border-radius: 4px; background: var(--key); white-space: nowrap; }
+.plain:hover { background: var(--key-hover); }
+.partial { padding: 1px 8px; border-radius: 3px; background: var(--mark); color: #2B2110; cursor: help; }
+.problem { margin: 10px 0 0; padding: 7px 12px; border-radius: 3px; background: #7A2F26; }
+
+/* ---- 演出设置 ---- */
+
+.staging { inset: auto 16px 170px auto; width: 300px; max-height: calc(100vh - 190px); margin: 0; padding: 16px; overflow: auto; border: 0; border-radius: 6px; background: var(--lane); color: var(--ink); box-shadow: 0 8px 28px rgba(0, 0, 0, .4); }
+.staging fieldset { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 14px 0 0; padding: 0; border: 0; }
+.staging legend { padding: 0 0 6px; font-weight: 600; }
+.staging .field { width: 100%; }
+.staging .field span { flex: none; width: 4.4em; }
+.staging .field select, .staging input[type="text"], .staging textarea { flex: 1; min-width: 0; max-width: none; border: 0; border-radius: 4px; background: var(--deck); color: inherit; }
+.staging input[type="text"], .staging textarea { padding: 5px 7px; font: 13px/18px Consolas, monospace; }
+.staging textarea { resize: vertical; }
+.staging [aria-invalid="true"] { outline: 2px solid var(--mark); }
+.staging fieldset .note { margin: 0 0 0 calc(4.4em + 13px); }
+.note { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; }
+#clearCommands { margin-top: 12px; background: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- 沉浸：画面铺满，移动鼠标时控制栏浮出来 ---- */
+
+.immersive .deck { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.immersive.awake .deck, .immersive .deck:focus-within { opacity: 1; pointer-events: auto; }
+.immersive:not(.awake) { cursor: none; }
+.immersive .workbench { box-shadow: none; }
+
+/* 窗口窄时靠左，挡住侧边栏，不挡终端 */
+@media (max-width: 1200px) { .staging { inset: auto auto 170px 16px; } }
+@media (max-width: 760px) {
+  .controls { gap: 8px 14px; }
+  .files { margin-left: 0; }
+  .count { display: none; }
+  .deck { padding: 10px 10px; }
+  .staging { left: 10px; bottom: 10px; max-height: calc(100vh - 20px); }
+}
+@media (prefers-reduced-motion: reduce) { .immersive .deck { transition: none; } }
